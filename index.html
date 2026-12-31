@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Love</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #f6e6ea 50%, #ebedee 100%);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --accent: #c95d75;
+      --accent-soft: #f3d5dc;
+      --text-main: #2d2427;
+      --text-muted: #6e5d63;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 60px;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: normal;
+      color: var(--text-main);
+    }
+
+    /* --- 3D Revolving Image Board --- */
+    .carousel-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      height: 360px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1100px;
+      margin: 10px 0 20px;
+    }
+
+    .carousel-stage {
+      position: relative;
+      width: 230px;
+      height: 290px;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .photo-card {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      padding: 12px 12px 38px;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(45, 36, 39, 0.14);
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      display: block;
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 40px;
+      z-index: 10;
+    }
+
+    .btn {
+      background: #fff;
+      border: 1px solid var(--accent-soft);
+      color: var(--accent);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* --- Birthday Message Card --- */
+    .letter-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      padding: clamp(28px, 5vw, 48px);
+      box-shadow: 0 18px 45px rgba(45, 36, 39, 0.08);
+      line-height: 1.85;
+      font-size: 1.08rem;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .letter-card h2 {
+      font-size: 1.5rem;
+      font-weight: normal;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .letter-card p {
+      margin-bottom: 16px;
+    }
+
+    .signature {
+      margin-top: 28px;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-main);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .carousel-wrapper { height: 310px; }
+      .carousel-stage { width: 190px; height: 245px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- EDIT THE TITLE BELOW -->
+    <div class="subtitle">Celebrating You Today & Always</div>
+    <h1>Happy Birthday, RuRu 🎉!!</h1>
+  </header>
+
+  <!-- REVOLVING IMAGE BOARD -->
+  <div class="carousel-wrapper" id="carouselWrapper">
+    <div class="carousel-stage" id="carouselStage">
+
+      <!-- 
+        HOW TO ADD YOUR PHOTOS:
+        1. Upload your photos into the same GitHub folder as index.html.
+        2. Replace "photo1.jpg", "photo2.jpg", etc. with your exact filenames.
+        3. You can add or remove <div class="photo-card"> blocks—the 3D circle adjusts automatically!
+      -->
+
+      <div class="photo-card">
+        <img src="photo1.jpg" alt="Memory 1" onerror="this.src=placeholderImg('Photo 1')" />
+        <div class="photo-caption">Where it all started</div>
+      </div>
+
+      <div class="photo-card">
+        <img src="photo2.jpg" alt="Memory 2" onerror="this.src=placeholderImg('Photo 2')" />
+        <div class="photo-caption">My favorite smile</div>
+      </div>
+
+      <div class="photo-card">
+        <img src="photo3.jpg" alt="Memory 3" onerror="this.src=placeholderImg('Photo 3')" />
+        <div class="photo-caption">One of our best days</div>
+      </div>
+
+      <div class="photo-card">
+        <img src="photo4.jpg" alt="Memory 4" onerror="this.src=placeholderImg('Photo 4')" />
+        <div class="photo-caption">Counting down the miles</div>
+      </div>
+
+      <div class="photo-card">
+        <img src="photo5.jpg" alt="Memory 5" onerror="this.src=placeholderImg('Photo 5')" />
+        <div class="photo-caption">Late night calls</div>
+      </div>
+
+      <div class="photo-card">
+        <img src="photo6.jpg" alt="Memory 6" onerror="this.src=placeholderImg('Photo 6')" />
+        <div class="photo-caption">Here's to our next adventure</div>
+      </div>
+
+      <div class="photo-card">
+        <img src="photo7.jpg" alt="Memory 7" onerror="this.src=placeholderImg('Photo 7')" />
+        <div class="photo-caption">Here's to our next adventure</div>
+      </div>
+
+      <div class="photo-card">
+        <img src="photo8.jpg" alt="Memory 8" onerror="this.src=placeholderImg('Photo 8')" />
+        <div class="photo-caption">Here's to our next adventure</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="carousel-controls">
+    <button class="btn" id="prevBtn" aria-label="Previous photo">← Prev</button>
+    <button class="btn" id="pauseBtn" aria-label="Pause or play rotation">Pause</button>
+    <button class="btn" id="nextBtn" aria-label="Next photo">Next →</button>
+  </div>
+
+  <!-- BIRTHDAY MESSAGE SECTION -->
+  <main class="letter-card">
+    <!-- EDIT YOUR GREETING AND MESSAGE BELOW -->
+    <h2>To the most beautiful person I know,</h2>
+
+    <p>
+      Happy birthday, my love! Even with thousands of miles between us, 
+      you are the very first thing on my mind every morning. But being apart 
+      on your special day is quite hard and I wish more than anything that 
+      I could be right there beside you to celebrate in person.
+    </p>
+
+    <p>
+      Looking through our photos makes my heart so melty and always makes 
+      me appreciate my luck. I hope this new year brings you every bit of 
+      happiness you deserve. You are deeply loved my darling and I can't wait
+      to give you a proper birthday hug and kisses. And so, Happy Birthday
+      my princess, the one-and-only Miss BABA!!!!! (I did search for the images 
+      in the internet and Facebook but no results sadly) 
+    </p>
+
+    <p>
+      <a href = "https://www.360virtualtour.co/portfolio/underwater-ocean-coral-reef-virtual-tour/"> I couldn't find other destinations but I hope this is okay for now.</a>
+    </p>
+
+    <div class="signature">
+      Forever yours,<br />
+      <strong>Ashu</strong> 😘
+    </div>
+  </main>
+
+  <script>
+    // Generates a clean soft-pink placeholder if a photo file hasn't been uploaded yet
+    function placeholderImg(label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500">
+        <rect width="100%" height="100%" fill="#f7dfe5"/>
+        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle"
+              font-family="Georgia, serif" font-size="24" fill="#b3546a">${label}</text>
+        <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle"
+              font-family="sans-serif" font-size="14" fill="#8f636e">Replace with your image</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const stage = document.getElementById('carouselStage');
+    const wrapper = document.getElementById('carouselWrapper');
+    const cards = Array.from(stage.querySelectorAll('.photo-card'));
+    const total = cards.length;
+    const stepAngle = 360 / total;
+    let currentAngle = 0;
+    let isPaused = false;
+
+    // Position cards evenly in a 3D circle based on how many photos you include
+    function layoutCards() {
+      const cardWidth = stage.offsetWidth;
+      const radius = Math.max(220, Math.round((cardWidth / 2) / Math.tan(Math.PI / total)) + 35);
+      cards.forEach((card, index) => {
+        const angle = index * stepAngle;
+        card.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+      });
+    }
+
+    function rotateStage() {
+      stage.style.transform = `rotateY(${currentAngle}deg)`;
+    }
+
+    layoutCards();
+    window.addEventListener('resize', layoutCards);
+
+    // Auto-rotate every 3 seconds
+    setInterval(() => {
+      if (!isPaused) {
+        currentAngle -= stepAngle;
+        rotateStage();
+      }
+    }, 3000);
+
+    // Controls
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      currentAngle -= stepAngle;
+      rotateStage();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      currentAngle += stepAngle;
+      rotateStage();
+    });
+
+    const pauseBtn = document.getElementById('pauseBtn');
+    pauseBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      pauseBtn.textContent = isPaused ? 'Play' : 'Pause';
+    });
+
+    // Pause automatically while hovering over photos
+    wrapper.addEventListener('mouseenter', () => { isPaused = true; });
+    wrapper.addEventListener('mouseleave', () => {
+      if (pauseBtn.textContent === 'Pause') isPaused = false;
+    });
+
+    // Touch swipe support for phones
+    let touchStartX = 0;
+    wrapper.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    wrapper.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        currentAngle += diff > 0 ? stepAngle : -stepAngle;
+        rotateStage();
+      }
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
